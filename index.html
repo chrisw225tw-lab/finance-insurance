@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthGuard Insurance — Plans That Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ─────────────────────────────────────────────────
+       Design Tokens
+    ───────────────────────────────────────────────── */
+    :root {
+      --primary:     #FF0068;
+      --primary-lt:  #FFD9E8;
+      --secondary:   #B04BFF;
+      --accent:      #125769;
+      --bg-page:     #F6F6F9;
+      --bg-card:     #FFFFFF;
+      --text-dark:   #1A1A2E;
+      --text-mid:    #4A4A6A;
+      --text-light:  #8888AA;
+      --radius-card: 16px;
+      --radius-pill: 50px;
+      --shadow-md:   0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg:   0 8px 40px rgba(0,0,0,0.14);
+      --font:        'Noto Sans TC', 'Gilroy', sans-serif;
+    }
+
+    /* ─────────────────────────────────────────────────
+       Reset & Base
+    ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─────────────────────────────────────────────────
+       Utility
+    ───────────────────────────────────────────────── */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 96px 0; }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-lt);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .section-label {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-mid);
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 56px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 36px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      line-height: 1;
+    }
+    .btn-primary:hover {
+      background: #d60059;
+      box-shadow: 0 6px 24px rgba(255,0,104,0.35);
+      transform: translateY(-2px);
+    }
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 13px 34px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      line-height: 1;
+    }
+    .btn-secondary:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─────────────────────────────────────────────────
+       Nav
+    ───────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-dark);
+    }
+
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-mark svg { width: 20px; height: 20px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta { margin-left: 16px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Hero
+    ───────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(160deg, #fff8fb 0%, var(--bg-page) 60%);
+      padding: 80px 0 0;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-badge { margin-bottom: 20px; }
+
+    .hero-headline {
+      font-size: clamp(36px, 5.5vw, 56px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-mid);
+      margin-bottom: 36px;
+      max-width: 440px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+
+    .hero-trust-avatars {
+      display: flex;
+    }
+
+    .hero-trust-avatars img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      object-fit: cover;
+      margin-left: -8px;
+    }
+    .hero-trust-avatars img:first-child { margin-left: 0; }
+
+    .hero-trust-text {
+      font-size: 14px;
+      color: var(--text-mid);
+    }
+    .hero-trust-text strong { color: var(--text-dark); }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      object-fit: cover;
+      aspect-ratio: 5/4;
+    }
+
+    .hero-float-card {
+      position: absolute;
+      bottom: -20px;
+      left: -32px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 200px;
+    }
+
+    .hero-float-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-float-icon svg { width: 22px; height: 22px; }
+
+    .hero-float-text .label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .hero-float-text .value {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .hero-float-card2 {
+      position: absolute;
+      top: 24px;
+      right: -24px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 6px 24px rgba(255,0,104,0.30);
+      color: #fff;
+      min-width: 160px;
+    }
+
+    .hero-float-card2 .label {
+      font-size: 12px;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+    .hero-float-card2 .value {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-float-card { left: 0; bottom: -16px; }
+      .hero-float-card2 { right: 0; top: 16px; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Metrics / Counters
+    ───────────────────────────────────────────────── */
+    .metrics {
+      background: linear-gradient(135deg, #1a0030 0%, var(--accent) 100%);
+      padding: 72px 0;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .metric-item {}
+
+    .metric-number {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary) 0%, #ff79b0 60%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .metric-label {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Plan Comparison
+    ───────────────────────────────────────────────── */
+    .plans { background: var(--bg-page); }
+
+    .plans-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .plans-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .plans-table thead tr {
+      display: grid;
+      grid-template-columns: 200px repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .plans-table tbody tr {
+      display: grid;
+      grid-template-columns: 200px repeat(3, 1fr);
+    }
+
+    .plans-table thead { display: block; }
+    .plans-table tbody { display: block; }
+
+    .col-header {
+      background: var(--bg-card);
+      padding: 32px 24px 24px;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .col-header:first-child {
+      border-radius: var(--radius-card) 0 0 0;
+      border-left: 1px solid #eee;
+      background: var(--bg-page);
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .col-header:last-child {
+      border-radius: 0 var(--radius-card) 0 0;
+      border-right: 1px solid #eee;
+    }
+
+    .col-header.col-middle {
+      border-left: 1px solid #eee;
+      border-right: 1px solid #eee;
+    }
+
+    .col-header.col-featured {
+      background: linear-gradient(160deg, #fff0f6 0%, #fce4f0 100%);
+      position: relative;
+    }
+
+    .col-header.col-featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .col-header.col-featured:hover,
+    .col-featured-hover .col-featured {
+      background: linear-gradient(160deg, #ffe0ef 0%, #ffc6e0 100%);
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .plan-price {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .plan-price span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-mid);
+    }
+
+    .plan-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-top: 6px;
+    }
+
+    .plans-table tbody tr:last-child td { border-bottom: 1px solid #eee; }
+    .plans-table tbody tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-card); }
+    .plans-table tbody tr:last-child td:last-child { border-radius: 0 0 var(--radius-card) 0; }
+
+    .plans-table td {
+      padding: 18px 24px;
+      background: var(--bg-card);
+      border-top: 1px solid #eee;
+      border-right: 1px solid #eee;
+      font-size: 15px;
+      vertical-align: middle;
+      transition: background 0.2s;
+    }
+
+    .plans-table td:first-child {
+      border-left: 1px solid #eee;
+      font-weight: 600;
+      color: var(--text-dark);
+      background: var(--bg-page);
+      border-right: 1px solid #eee;
+    }
+
+    .plans-table td.col-featured {
+      background: linear-gradient(160deg, #fff5f9 0%, #fff0f5 100%);
+    }
+
+    .plans-table tr:hover td:not(:first-child) { background: #fff8fc; }
+    .plans-table tr:hover td.col-featured { background: #ffe8f3; }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e8fdf0;
+    }
+
+    .check svg { width: 14px; height: 14px; }
+
+    .cross {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f5f5f5;
+    }
+
+    .cross svg { width: 14px; height: 14px; }
+
+    .plans-cta-row {
+      display: grid;
+      grid-template-columns: 200px repeat(3, 1fr);
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .plans-cta-cell {
+      padding: 24px 24px 32px;
+      background: var(--bg-card);
+      border: 1px solid #eee;
+      border-top: none;
+      text-align: center;
+    }
+
+    .plans-cta-cell:first-child {
+      background: var(--bg-page);
+      border: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .plans-cta-cell:nth-child(2) { border-radius: 0; }
+    .plans-cta-cell:last-child { border-radius: 0 0 var(--radius-card) 0; }
+    .plans-cta-cell:nth-child(3) { border-radius: 0; }
+
+    /* ─────────────────────────────────────────────────
+       Chart
+    ───────────────────────────────────────────────── */
+    .chart-section { background: #fff; }
+
+    .chart-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .chart-text .section-title { text-align: left; }
+    .chart-text .section-sub { text-align: left; margin: 0 0 32px; }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-label { font-size: 15px; color: var(--text-mid); }
+    .legend-pct { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-left: auto; }
+
+    .chart-canvas-wrap {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .chart-center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .chart-center-text .big { font-size: 28px; font-weight: 700; color: var(--text-dark); }
+    .chart-center-text .small { font-size: 13px; color: var(--text-light); }
+
+    @media (max-width: 900px) {
+      .chart-inner { grid-template-columns: 1fr; gap: 48px; }
+      .chart-text .section-title,
+      .chart-text .section-sub { text-align: center; }
+      .chart-text .section-sub { margin: 0 auto 32px; }
+      .chart-legend { max-width: 320px; margin: 24px auto 0; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Benefits Grid
+    ───────────────────────────────────────────────── */
+    .benefits { background: var(--bg-page); }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .benefit-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .benefit-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .benefit-icon svg { width: 28px; height: 28px; }
+
+    .benefit-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .benefit-desc {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .benefit-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-lt);
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    @media (max-width: 1024px) {
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Testimonials
+    ───────────────────────────────────────────────── */
+    .testimonials { background: #fff; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-page);
+      border-radius: var(--radius-card);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .testimonial-quote {
+      font-size: 40px;
+      line-height: 1;
+      color: var(--primary-lt);
+      font-family: Georgia, serif;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .testimonial-text {
+      font-size: 16px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 12px rgba(255,0,104,0.15);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 15px;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .star-filled {
+      color: var(--primary);
+    }
+
+    .stars svg { width: 16px; height: 16px; }
+
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       FAQ
+    ───────────────────────────────────────────────── */
+    .faq { background: var(--bg-page); }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      transition: color 0.2s;
+      gap: 16px;
+    }
+
+    .faq-question:hover { color: var(--primary); }
+    .faq-question:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-lt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.2s;
+    }
+
+    .faq-icon svg { width: 14px; height: 14px; transition: transform 0.3s; }
+
+    .faq-item.open .faq-icon { background: var(--primary); transform: rotate(0deg); }
+    .faq-item.open .faq-icon svg { transform: rotate(45deg); }
+    .faq-item.open .faq-icon svg path { stroke: #fff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+    }
+
+    .faq-answer-inner {
+      padding: 0 28px 24px;
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer { max-height: 400px; }
+
+    /* ─────────────────────────────────────────────────
+       CTA Banner
+    ───────────────────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #b5004a 50%, var(--secondary) 100%);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -40px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 36px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-banner .btn-primary {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .cta-banner .btn-primary:hover {
+      background: #ffeef5;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.20);
+    }
+
+    /* ─────────────────────────────────────────────────
+       Footer
+    ───────────────────────────────────────────────── */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-mark svg { width: 18px; height: 18px; }
+
+    .footer-desc {
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .footer-badge svg { width: 14px; height: 14px; }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.60);
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--primary); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255,255,255,0.50);
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--primary); }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─────────────────────────────────────────────────
+       Animations
+    ───────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─────────────────────────────────────────────────
+       Focus / Skip Link (Accessibility)
+    ───────────────────────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus { top: 16px; }
+  </style>
+</head>
+<body>
+
+<!-- Skip Link -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ─── NAV ─── -->
+<header role="banner">
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo" aria-label="HealthGuard home">
+        <div class="nav-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21C12 21 4 15 4 9a8 8 0 0 1 16 0c0 6-8 12-8 12z"/>
+          </svg>
+        </div>
+        HealthGuard
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#claims">Claims</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#plans" class="btn-primary nav-cta">Get a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+<!-- ─── HERO ─── -->
+<section class="hero" aria-labelledby="hero-headline">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge">Trusted by 2M+ Families</span>
+        </div>
+        <h1 class="hero-headline" id="hero-headline">
+          Health Insurance<br />
+          <span class="gradient-text">That Cares</span>
+        </h1>
+        <p class="hero-sub">Affordable plans for you and your family — with access to 15,000+ network doctors and 98% claims approval.</p>
+        <div class="hero-actions">
+          <a href="#plans" class="btn-primary">Get a Quote</a>
+          <a href="#benefits" class="btn-secondary">See Benefits</a>
+        </div>
+        <div class="hero-trust" aria-label="Trusted by members">
+          <div class="hero-trust-avatars" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="" width="36" height="36" />
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="" width="36" height="36" />
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="" width="36" height="36" />
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="" width="36" height="36" />
+          </div>
+          <p class="hero-trust-text"><strong>2M+ members</strong> trust HealthGuard</p>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=960&fit=crop"
+          alt="Happy family enjoying outdoor time together"
+          width="600"
+          height="480"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-float-card" aria-label="Coverage stat: Active Plans 1.8 million">
+          <div class="hero-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="hero-float-text">
+            <div class="label">Active Plans</div>
+            <div class="value">1.8 Million</div>
+          </div>
+        </div>
+        <div class="hero-float-card2" aria-label="Claims approved: 98 percent">
+          <div class="label">Claims Approved</div>
+          <div class="value">98%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── METRICS ─── -->
+<section class="metrics" aria-label="Coverage metrics">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-item animate-on-scroll">
+        <span class="metric-number" data-target="2000000" data-suffix="M+" data-divisor="1000000">0</span>
+        <div class="metric-label">Members Covered</div>
+      </div>
+      <div class="metric-item animate-on-scroll" style="transition-delay:0.1s">
+        <span class="metric-number" data-target="15000" data-suffix="K+" data-divisor="1000">0</span>
+        <div class="metric-label">Network Doctors</div>
+      </div>
+      <div class="metric-item animate-on-scroll" style="transition-delay:0.2s">
+        <span class="metric-number" data-target="98" data-suffix="%" data-divisor="1">0</span>
+        <div class="metric-label">Claims Approved</div>
+      </div>
+      <div class="metric-item animate-on-scroll" style="transition-delay:0.3s">
+        <span class="metric-number" data-target="24" data-suffix="/7" data-divisor="1">0</span>
+        <div class="metric-label">Support Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PLANS ─── -->
+<section class="plans section" id="plans" aria-labelledby="plans-title">
+  <div class="container">
+    <div class="section-label"><span class="badge">Compare Plans</span></div>
+    <h2 class="section-title" id="plans-title">Choose the Right Plan for You</h2>
+    <p class="section-sub">Transparent pricing, no hidden fees. All plans include preventive care at zero cost.</p>
+
+    <div class="plans-table-wrap" role="region" aria-label="Plan comparison table">
+      <table class="plans-table" id="plansTable">
+        <thead>
+          <tr>
+            <th class="col-header" scope="col">
+              <span class="sr-only">Feature</span>
+            </th>
+            <th class="col-header col-middle" scope="col" id="plan-basic">
+              <div class="plan-name">Basic</div>
+              <div class="plan-price">$99<span>/mo</span></div>
+              <div class="plan-desc">Essential coverage for individuals</div>
+            </th>
+            <th class="col-header col-middle col-featured" scope="col" id="plan-standard">
+              <div class="plan-name">Standard</div>
+              <div class="plan-price">$199<span>/mo</span></div>
+              <div class="plan-desc">Great for couples and small families</div>
+            </th>
+            <th class="col-header" scope="col" id="plan-premium">
+              <div class="plan-name">Premium</div>
+              <div class="plan-price">$299<span>/mo</span></div>
+              <div class="plan-desc">Complete coverage, nothing left out</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Doctor Visits</td>
+            <td headers="plan-basic">$30 copay</td>
+            <td headers="plan-standard" class="col-featured">$15 copay</td>
+            <td headers="plan-premium">$0 copay</td>
+          </tr>
+          <tr>
+            <td>Hospitalization</td>
+            <td headers="plan-basic">80% covered</td>
+            <td headers="plan-standard" class="col-featured">90% covered</td>
+            <td headers="plan-premium">100% covered</td>
+          </tr>
+          <tr>
+            <td>Prescription Drugs</td>
+            <td headers="plan-basic">Generic only</td>
+            <td headers="plan-standard" class="col-featured">Generic + Brand</td>
+            <td headers="plan-premium">All tiers</td>
+          </tr>
+          <tr>
+            <td>Dental</td>
+            <td headers="plan-basic">
+              <span class="cross" aria-label="Not included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round">
+                  <line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/>
+                </svg>
+              </span>
+            </td>
+            <td headers="plan-standard" class="col-featured">
+              <span class="check" aria-label="Included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2,7 5.5,11 12,3"/>
+                </svg>
+              </span>
+            </td>
+            <td headers="plan-premium">
+              <span class="check" aria-label="Included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2,7 5.5,11 12,3"/>
+                </svg>
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td>Vision</td>
+            <td headers="plan-basic">
+              <span class="cross" aria-label="Not included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round">
+                  <line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/>
+                </svg>
+              </span>
+            </td>
+            <td headers="plan-standard" class="col-featured">
+              <span class="cross" aria-label="Not included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round">
+                  <line x1="3" y1="3" x2="11" y2="11"/><line x1="11" y1="3" x2="3" y2="11"/>
+                </svg>
+              </span>
+            </td>
+            <td headers="plan-premium">
+              <span class="check" aria-label="Included">
+                <svg viewBox="0 0 14 14" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2,7 5.5,11 12,3"/>
+                </svg>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="plans-cta-row" aria-hidden="true">
+        <div class="plans-cta-cell"></div>
+        <div class="plans-cta-cell">
+          <a href="#" class="btn-secondary">Choose Basic</a>
+        </div>
+        <div class="plans-cta-cell">
+          <a href="#" class="btn-primary">Choose Standard</a>
+        </div>
+        <div class="plans-cta-cell">
+          <a href="#" class="btn-secondary">Choose Premium</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHART ─── -->
+<section class="chart-section section" id="claims" aria-labelledby="chart-title">
+  <div class="container">
+    <div class="chart-inner">
+      <div class="chart-text animate-on-scroll">
+        <div class="section-label" style="text-align:left"><span class="badge">Claims Overview</span></div>
+        <h2 class="section-title" id="chart-title">Claims by Category</h2>
+        <p class="section-sub">We process claims quickly and transparently. Here is how our 2024 claims break down by service category.</p>
+        <div class="chart-legend" aria-label="Chart legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#FF0068" aria-hidden="true"></span>
+            <span class="legend-label">Hospitalization</span>
+            <span class="legend-pct">40%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#B04BFF" aria-hidden="true"></span>
+            <span class="legend-label">Doctor Visits</span>
+            <span class="legend-pct">30%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#125769" aria-hidden="true"></span>
+            <span class="legend-label">Prescriptions</span>
+            <span class="legend-pct">20%</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#FFD9E8" aria-hidden="true"></span>
+            <span class="legend-label">Other Services</span>
+            <span class="legend-pct">10%</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap animate-on-scroll" style="transition-delay:0.15s">
+        <canvas id="claimsChart" width="380" height="380" aria-label="Doughnut chart showing claims distribution: Hospitalization 40%, Doctor Visits 30%, Prescriptions 20%, Other 10%" role="img"></canvas>
+        <div class="chart-center-text" aria-hidden="true">
+          <div class="big">100K+</div>
+          <div class="small">Claims in 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFITS ─── -->
+<section class="benefits section" id="benefits" aria-labelledby="benefits-title">
+  <div class="container">
+    <div class="section-label"><span class="badge">What We Cover</span></div>
+    <h2 class="section-title" id="benefits-title">Benefits Built Around You</h2>
+    <p class="section-sub">Every plan includes core benefits designed to keep you healthy year-round, not just when something goes wrong.</p>
+
+    <div class="benefits-grid">
+      <article class="benefit-card animate-on-scroll">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3a11 11 0 1 0 0 22A11 11 0 0 0 14 3z"/>
+            <path d="M9 14l3 3 7-7"/>
+          </svg>
+        </div>
+        <h3 class="benefit-title">Preventive Care</h3>
+        <p class="benefit-desc">Annual wellness exams, screenings, immunizations, and checkups — all at zero copay on every plan. Stay ahead of health issues before they start.</p>
+        <span class="benefit-tag">$0 Copay</span>
+      </article>
+
+      <article class="benefit-card animate-on-scroll" style="transition-delay:0.1s">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="6" width="20" height="16" rx="3"/>
+            <path d="M14 10v8M10 14h8"/>
+          </svg>
+        </div>
+        <h3 class="benefit-title">Prescription Coverage</h3>
+        <p class="benefit-desc">Access to a broad formulary covering thousands of medications. Generic drugs from $10, brand-name from $30 on Standard and above.</p>
+        <span class="benefit-tag">Generic from $10</span>
+      </article>
+
+      <article class="benefit-card animate-on-scroll" style="transition-delay:0.2s">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 3c-4 0-8 3-8 8s4 8 8 8"/>
+            <path d="M18 11c2.5 0 6 2 6 6s-3.5 6-6 6"/>
+            <circle cx="14" cy="14" r="2"/>
+          </svg>
+        </div>
+        <h3 class="benefit-title">Mental Health Support</h3>
+        <p class="benefit-desc">Confidential therapy sessions, psychiatry visits, and crisis counseling. Mental health is health — covered on all plans with no prior authorization needed.</p>
+        <span class="benefit-tag">No Prior Auth</span>
+      </article>
+
+      <article class="benefit-card animate-on-scroll" style="transition-delay:0.3s">
+        <div class="benefit-icon" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="22" height="16" rx="3"/>
+            <path d="M9 17v-4l2.5 3L14 12l2.5 5 2-3"/>
+          </svg>
+        </div>
+        <h3 class="benefit-title">Telemedicine</h3>
+        <p class="benefit-desc">See a board-certified doctor from home in minutes. Free virtual visits 24/7 for non-emergency care — no appointment needed, no travel required.</p>
+        <span class="benefit-tag">Free Virtual Visits</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials section" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-label"><span class="badge">Member Stories</span></div>
+    <h2 class="section-title" id="testimonials-title">Real People, Real Coverage</h2>
+    <p class="section-sub">Hear from families and professionals who chose HealthGuard for their peace of mind.</p>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card animate-on-scroll">
+        <div class="stars" aria-label="Rating: 5 out of 5 stars">
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+        </div>
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">When my husband needed emergency surgery last spring, HealthGuard covered 100% after our deductible. The claims team called us within 24 hours and guided us through every step. I have never felt more supported during such a stressful time.</p>
+        <div class="testimonial-author">
+          <img
+            class="testimonial-photo"
+            src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&h=120&fit=crop&crop=face"
+            alt="Sarah, HealthGuard member"
+            width="56"
+            height="56"
+            loading="lazy"
+          />
+          <div>
+            <div class="testimonial-name">Sarah M.</div>
+            <div class="testimonial-role">Premium Plan Member, 3 years</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card animate-on-scroll" style="transition-delay:0.15s">
+        <div class="stars" aria-label="Rating: 5 out of 5 stars">
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+          <svg viewBox="0 0 16 16" fill="var(--primary)" class="star-filled" aria-hidden="true"><path d="M8 1l1.8 3.6L14 5.4l-3 3 .7 4.1L8 10.5l-3.7 2 .7-4.1-3-3 4.2-.8z"/></svg>
+        </div>
+        <div class="testimonial-quote" aria-hidden="true">"</div>
+        <p class="testimonial-text">As a freelancer, finding affordable coverage was a nightmare until I found HealthGuard. The Standard Plan fits my budget perfectly. The telemedicine feature alone has saved me countless hours — I saw a doctor for a sinus infection at 10pm from my couch.</p>
+        <div class="testimonial-author">
+          <img
+            class="testimonial-photo"
+            src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=120&h=120&fit=crop&crop=face"
+            alt="David, HealthGuard member"
+            width="56"
+            height="56"
+            loading="lazy"
+          />
+          <div>
+            <div class="testimonial-name">David K.</div>
+            <div class="testimonial-role">Standard Plan Member, 2 years</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-label"><span class="badge">FAQ</span></div>
+    <h2 class="section-title" id="faq-title">Common Questions</h2>
+    <p class="section-sub">Everything you need to know before enrolling — answered clearly.</p>
+
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1" id="faq-btn-1">
+          What services are covered under my plan?
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+              <line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-btn-1">
+          <div class="faq-answer-inner">
+            All plans include preventive care (annual checkups, screenings, immunizations), emergency care, primary care visits, mental health services, and telemedicine at no extra cost. Standard and Premium plans add dental and comprehensive prescription coverage. Premium adds vision care and 100% hospitalization coverage. Refer to your Summary of Benefits for a full list of covered services.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2" id="faq-btn-2">
+          How do I file a claim?
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+              <line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-btn-2">
+          <div class="faq-answer-inner">
+            Most in-network claims are filed automatically by your provider — you do not need to do anything. For out-of-network or reimbursement claims, log into your member portal, navigate to "Submit a Claim," upload your itemized receipt, and complete the short form. You can also call our 24/7 support line. Claims are typically processed within 5 business days, and you will receive an Explanation of Benefits (EOB) by email or mail.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3" id="faq-btn-3">
+          Can I add dependents to my plan?
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+              <line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-btn-3">
+          <div class="faq-answer-inner">
+            Yes. You can add a spouse, domestic partner, and children (up to age 26) to your plan during open enrollment or within 30 days of a qualifying life event (marriage, birth, adoption, loss of other coverage). Log in to your member portal and select "Manage Dependents" to add or remove family members. Adding a dependent adjusts your monthly premium at the family tier rate shown at enrollment.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4" id="faq-btn-4">
+          What is my deductible and how does it work?
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+              <line x1="7" y1="1" x2="7" y2="13"/><line x1="1" y1="7" x2="13" y2="7"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-btn-4">
+          <div class="faq-answer-inner">
+            Your deductible is the amount you pay for covered services before your insurance begins sharing costs. Basic Plan: $2,500 individual / $5,000 family. Standard Plan: $1,000 individual / $2,000 family. Premium Plan: $500 individual / $1,000 family. Preventive care visits do not count toward your deductible and are always covered at $0. Once you meet your deductible, you pay only your copay or coinsurance for covered services until you reach your out-of-pocket maximum.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BANNER ─── -->
+<section class="cta-banner" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">Ready to Protect Your Family?</h2>
+    <p>Get a personalized quote in under 2 minutes. No commitment, no spam — just clear, honest pricing.</p>
+    <a href="#plans" class="btn-primary">Get a Free Quote</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21C12 21 4 15 4 9a8 8 0 0 1 16 0c0 6-8 12-8 12z"/>
+            </svg>
+          </div>
+          HealthGuard
+        </div>
+        <p class="footer-desc">Affordable health insurance plans for individuals, families, and small businesses. Coverage that moves with your life.</p>
+        <div class="footer-badges">
+          <div class="footer-badge">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M7 1l1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5L2 4.5 5.5 4z"/>
+            </svg>
+            HIPAA Compliant
+          </div>
+          <div class="footer-badge">
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="6"/>
+              <path d="M4.5 7l2 2 3.5-3.5"/>
+            </svg>
+            BBB A+ Rated
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Plans</h4>
+        <ul>
+          <li><a href="#">Basic Plan</a></li>
+          <li><a href="#">Standard Plan</a></li>
+          <li><a href="#">Premium Plan</a></li>
+          <li><a href="#">Compare All Plans</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">File a Claim</a></li>
+          <li><a href="#">Member Portal</a></li>
+          <li><a href="#">Find a Doctor</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 HealthGuard Insurance Inc. All rights reserved.</p>
+      <nav class="footer-bottom-links" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Nondiscrimination</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ─────────────────────────────────────────────────
+     Intersection Observer — scroll animations
+  ───────────────────────────────────────────────── */
+  const animateEls = document.querySelectorAll('.animate-on-scroll');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  animateEls.forEach((el) => observer.observe(el));
+
+  /* ─────────────────────────────────────────────────
+     Animated Counters
+  ───────────────────────────────────────────────── */
+  function animateCounter(el) {
+    const target   = parseInt(el.dataset.target, 10);
+    const divisor  = parseFloat(el.dataset.divisor) || 1;
+    const suffix   = el.dataset.suffix || '';
+    const duration = 1800;
+    const start    = performance.now();
+
+    function tick(now) {
+      const elapsed  = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased    = 1 - Math.pow(1 - progress, 3);
+      const current  = Math.floor(eased * target / divisor);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const counterEls = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  counterEls.forEach((el) => counterObserver.observe(el));
+
+  /* ─────────────────────────────────────────────────
+     Chart.js — Claims Doughnut
+  ───────────────────────────────────────────────── */
+  const ctx = document.getElementById('claimsChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Hospitalization', 'Doctor Visits', 'Prescriptions', 'Other'],
+      datasets: [{
+        data: [40, 30, 20, 10],
+        backgroundColor: ['#FF0068', '#B04BFF', '#125769', '#FFD9E8'],
+        borderColor:     ['#fff', '#fff', '#fff', '#fff'],
+        borderWidth:     4,
+        hoverOffset:     10,
+      }]
+    },
+    options: {
+      cutout: '68%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
+          }
+        }
+      },
+      animation: { animateRotate: true, duration: 1200 }
+    }
+  });
+
+  /* ─────────────────────────────────────────────────
+     FAQ Accordion
+  ───────────────────────────────────────────────── */
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach((item) => {
+    const btn    = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      faqItems.forEach((i) => {
+        i.classList.remove('open');
+        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+
+      // Toggle clicked
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+  });
+
+  /* ─────────────────────────────────────────────────
+     Plan Table — hover column highlight
+  ───────────────────────────────────────────────── */
+  // Column highlight handled via CSS tr:hover
+  // Additional: add aria-selected on column header hover
+  const planHeaders = document.querySelectorAll('.col-header:not(:first-child)');
+  planHeaders.forEach((th) => {
+    th.addEventListener('mouseenter', () => {
+      planHeaders.forEach((h) => h.removeAttribute('aria-current'));
+      th.setAttribute('aria-current', 'true');
+    });
+    th.addEventListener('mouseleave', () => {
+      th.removeAttribute('aria-current');
+    });
+  });
+</script>
+
+</body>
+</html>
